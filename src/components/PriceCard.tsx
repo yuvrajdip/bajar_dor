@@ -2,49 +2,64 @@ import Link from 'next/link';
 import React from 'react';
 import { GoTriangleDown, GoTriangleUp } from 'react-icons/go';
 
-const priceCard = ({ product }) => {
-    return (
+// ১. API ডেটা অনুযায়ী সঠিক ইন্টারফেস
+interface IProduct {
+    id: number;
+    nameBn: string;
+    image: string;
+    today: number;
+    change: {
+        dir: string;
+        pct: number;
+    };
+}
 
-        <Link key={product.id} href={`/productdetails/${product.id}`} >
-            <div className='bg-white rounded-2xl h-44 w-96'>
+const PriceCard = ({ product }: { product: IProduct }) => {
+    // ২. নেস্টেড প্রোপার্টি সঠিকভাবে ডিস্ট্রাকচারিং
+    const { id, today, image, nameBn, change: { pct } } = product;
+
+    return (
+        <Link href={`/productdetails/${id}`}>
+            <div className="bg-white rounded-2xl h-44 w-96 p-4">
                 <div className="flex items-center gap-x-3">
-                    <p className=" rounded-xl">{product.image}</p>
+                    <p className="rounded-xl">{image}</p>
                     <div className="flex flex-col gap-y-2">
-                        <p className="text-xl font-extrabold">{product.nameBn}</p>
+                        <p className="text-xl font-extrabold">{nameBn}</p>
                         <p>প্রতি কেজি</p>
                     </div>
                 </div>
-                <p className="my-5">আজকের দাম </p>
+                <p className="my-5">আজকের দাম</p>
                 <div className="flex justify-between">
-                    <div><span className="font-extrabold text-xl">{Number(product.today).toLocaleString('bn-BD')}</span> টাকা</div>
                     <div>
-                        <div className='flex gap-x-1 items-center'>
-                            {
-
-                                product.change.pct >= 0 &&
-                                <div className='flex gap-x-1 items-center'>
-
-                                    <GoTriangleUp className='text-red-600 text-4xl' />
-                                    <p className='text-red-600 text-xl'>{Number(product.change.pct).toLocaleString('bn-BD')} %</p>
+                        <span className="font-extrabold text-xl">
+                            {Number(today).toLocaleString('bn-BD')}
+                        </span>{' '}
+                        টাকা
+                    </div>
+                    <div>
+                        <div className="flex gap-x-1 items-center">
+                            {pct >= 0 && (
+                                <div className="flex gap-x-1 items-center">
+                                    <GoTriangleUp className="text-red-600 text-4xl" />
+                                    <p className="text-red-600 text-xl">
+                                        {Number(pct).toLocaleString('bn-BD')} %
+                                    </p>
                                 </div>
-                            }
-                            {
-                                product.change.pct < 0 &&
-                                <div className='flex gap-x-1 items-center'>
-
-                                    <GoTriangleDown className='text-green-600 text-4xl' />
-                                    <p className='text-green-600 text-xl'>{Number(product.change.pct).toLocaleString('bn-BD')} %</p>
+                            )}
+                            {pct < 0 && (
+                                <div className="flex gap-x-1 items-center">
+                                    <GoTriangleDown className="text-green-600 text-4xl" />
+                                    <p className="text-green-600 text-xl">
+                                        {Number(pct).toLocaleString('bn-BD')} %
+                                    </p>
                                 </div>
-
-                            }
+                            )}
                         </div>
-
                     </div>
                 </div>
             </div>
         </Link>
-
     );
 };
 
-export default priceCard;
+export default PriceCard;
