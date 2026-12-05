@@ -12,10 +12,6 @@ const Headlines = async () => {
 
     const products = data.slice(0, 15)
 
-
-
-
-
     return (
 
         <Marquee pauseOnHover={true} className='cursor-pointer my-5' speed={100}>

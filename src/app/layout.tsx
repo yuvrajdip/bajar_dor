@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="">
         <Header></Header>
-        <div className="max-w-7xl mx-auto">
+        <div className="bg-green-50">
           {children}
         </div>
       </body>
