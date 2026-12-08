@@ -1,6 +1,6 @@
 import SortList from '@/components/SortList';
 
-// ১. SortList ও PriceCard-এর সাথে মিল রেখে প্রোডাক্টের ইন্টারফেস
+
 interface IProduct {
     id: number;
     nameBn: string;
@@ -14,7 +14,7 @@ interface IProduct {
     };
 }
 
-// ২. params-এর টাইপ Promise হিসেবে দেওয়া হয়েছে
+
 const CategoryDetailsPage = async ({
     params,
 }: {
@@ -25,7 +25,7 @@ const CategoryDetailsPage = async ({
     const res = await fetch(
         `https://openapi.programming-hero.com/api/bazardor/products?category=${categoryDetailsId}`
     );
-    // ৩. data-কে IProduct[] হিসেবে টাইপ অ্যাসাইন করা হলো
+
     const data: IProduct[] = await res.json();
 
     const items: IProduct[] = Array.isArray(data) ? data : [];

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import React from 'react';
 import { GoTriangleDown, GoTriangleUp } from 'react-icons/go';
 
-// ১. API ডেটা অনুযায়ী সঠিক ইন্টারফেস
+
 interface IProduct {
     id: number;
     nameBn: string;
@@ -15,7 +15,7 @@ interface IProduct {
 }
 
 const PriceCard = ({ product }: { product: IProduct }) => {
-    // ২. নেস্টেড প্রোপার্টি সঠিকভাবে ডিস্ট্রাকচারিং
+    
     const { id, today, image, nameBn, change: { pct } } = product;
 
     return (

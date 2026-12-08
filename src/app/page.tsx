@@ -1,7 +1,7 @@
 import PriceCard from "../components/PriceCard";
 import { GoTriangleDown, GoTriangleUp } from "react-icons/go";
 
-// ১. API ডেটা অনুযায়ী প্রোডাক্টের ইন্টারফেস ডিফাইন করা
+
 interface IProduct {
   id: number;
   nameBn: string;

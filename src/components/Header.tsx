@@ -37,7 +37,15 @@ const Header = async () => {
                 </div>
 
 
-                <p>profile</p>
+                <div>
+                    <Link href="/signup">
+                        <button className='bg-green-700 text-white cursor-pointer p-2 rounded-lg'>সাইন-আপ </button>
+                    </Link>
+                    /
+                    <Link href="/signin">
+                        <button className='bg-green-700 text-white cursor-pointer p-2 rounded-lg'>সাইন-ইন</button>
+                    </Link>
+                </div>
             </div>
 
 

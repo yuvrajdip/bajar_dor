@@ -1,7 +1,7 @@
 import Marquee from 'react-fast-marquee';
 import { GoTriangleDown, GoTriangleUp } from 'react-icons/go';
 
-// ১. API ডেটা অনুযায়ী প্রোডাক্টের টাইপ ডিফাইন করা
+
 interface IProduct {
     id: number;
     nameBn: string;
@@ -14,7 +14,7 @@ interface IProduct {
 
 const Headlines = async () => {
     const res = await fetch("https://openapi.programming-hero.com/api/bazardor/products");
-    // ২. data-কে IProduct[] হিসেবে টাইপ অ্যাসাইন করা
+    
     const data: IProduct[] = await res.json();
 
     const products = data.slice(0, 15);
@@ -22,7 +22,7 @@ const Headlines = async () => {
     return (
         <Marquee pauseOnHover={true} className="cursor-pointer my-5" speed={100}>
             {products.map((product) => (
-                // ৩. key={product.id} যোগ করা হয়েছে
+                
                 <div key={product.id} className="flex gap-2 px-4 border-r-2 border-gray-200">
                     <p>{product.nameBn}</p>
 
