@@ -2,6 +2,7 @@ import Image from 'next/image';
 import React from 'react';
 import Headlines from './Headlines';
 import Link from 'next/link';
+import UserInfo from './UserInfo';
 
 
 interface ICategory {
@@ -17,6 +18,10 @@ const Header = async () => {
     const data: ICategory[] = await res.json();
     const categories = data;
 
+    const date = new Date().toLocaleDateString("bn-BD", {
+        dateStyle: "full",
+    });
+
     return (
         <div className="my-7">
             <div className="flex justify-between max-w-7xl mx-auto">
@@ -31,20 +36,17 @@ const Header = async () => {
                         className="bg-[#05893e] rounded-xl"
                     />
                     <div>
-                        <p>বাজার দর</p>
-                        <p>তারিখ</p>
+                        <p className='font-semibold text-3xl'>বাজার দর</p>
+                        <div className='flex gap-2 items-center'>
+                            <p>তারিখ : </p>
+                            <p>{date}</p>
+                        </div>
                     </div>
                 </div>
 
 
                 <div>
-                    <Link href="/signup">
-                        <button className='bg-green-700 text-white cursor-pointer p-2 rounded-lg'>সাইন-আপ </button>
-                    </Link>
-                    /
-                    <Link href="/signin">
-                        <button className='bg-green-700 text-white cursor-pointer p-2 rounded-lg'>সাইন-ইন</button>
-                    </Link>
+                    <UserInfo></UserInfo>
                 </div>
             </div>
 

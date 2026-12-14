@@ -15,12 +15,12 @@ interface IProduct {
 }
 
 const PriceCard = ({ product }: { product: IProduct }) => {
-    
+
     const { id, today, image, nameBn, change: { pct } } = product;
 
     return (
         <Link href={`/productdetails/${id}`}>
-            <div className="bg-white rounded-2xl h-44 w-96 p-4">
+            <div className="bg-white rounded-2xl p-10  hover:bg-gray-50 hover:cursor-pointer hover:border ">
                 <div className="flex items-center gap-x-3">
                     <p className="rounded-xl">{image}</p>
                     <div className="flex flex-col gap-y-2">
