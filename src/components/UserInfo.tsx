@@ -38,7 +38,7 @@ const UserInfo = () => {
                                     {userInfo.data.user.name}
                                 </Link>
                             </p>
-                            <button onClick={handleSignOut} className='p-2 bg-green-600 text-white rounded-lg font-bold'>লগ আউট</button>
+                            <button onClick={handleSignOut} className='p-2 bg-green-600 text-white rounded-lg font-bold'>সাইন আউট</button>
                         </div>
 
                     </>
