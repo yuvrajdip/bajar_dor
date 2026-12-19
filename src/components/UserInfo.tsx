@@ -33,13 +33,13 @@ const UserInfo = () => {
                 userInfo.data?.session.token ?
                     <>
                         <div>
-                            <p>
+                            <div>
                                 <Link href="/profile">
                                     <p className='border-2 rounded-full p-2 border-green-700'>
                                         {userInfo.data.user.name}
                                     </p>
                                 </Link>
-                            </p>
+                            </div>
                             <button onClick={handleSignOut} className='bg-green-700 text-white cursor-pointer p-2 rounded-lg hover:bg-white hover:text-green-700 hover:border-green-700 hover:border-2 mt-3'>সাইন আউট</button>
                         </div>
 

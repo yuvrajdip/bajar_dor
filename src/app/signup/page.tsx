@@ -21,7 +21,7 @@ const SignUpCard = () => {
 
         const { data: resData, error } = await authClient.signUp.email({
             ...user,
-            callbackURL: "/" //* this doesn't work , bug in better-auth
+            callbackURL: "/"
         })
 
 
@@ -78,6 +78,7 @@ const SignUpCard = () => {
                         <input
                             type="email"
                             name="email"
+                            required
                             placeholder="you@example.com"
                             className="w-full rounded-lg py-2 border-2 border-[#e1e8e2] bg-transparent px-5 text-xl outline-none focus:border-[#5b8d40]"
                         />
@@ -91,6 +92,7 @@ const SignUpCard = () => {
                         <input
                             type="password"
                             name="password"
+                            required
                             placeholder="কমপক্ষে ৮ অক্ষর"
                             className="w-full rounded-lg py-2 border-2 border-[#e1e8e2] bg-transparent px-5 text-xl outline-none focus:border-[#5b8d40]"
                         />
@@ -155,7 +157,7 @@ const SignUpCard = () => {
 
                     </div>
 
-                    {/* Sign In Link */}
+                    {/* Go to Sign In Page */}
                     <p className="text-center text-xl text-[#202b23]">
                         অ্যাকাউন্ট আছে?{" "}
                         <Link

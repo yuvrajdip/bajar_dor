@@ -9,11 +9,11 @@ const ProfilePage = () => {
     const { data, isPending } = authClient.useSession();
 
     const handleUpdateUserName = async (
-        e: React.FormEvent<HTMLFormElement>
+        e: React.SubmitEvent<HTMLElement>
     ) => {
         e.preventDefault();
 
-        const formData = new FormData(e.currentTarget);
+        const formData = new FormData(e.target);
 
         const newUserName = formData.get("name") as string;
 

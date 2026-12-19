@@ -6,11 +6,15 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 
 const SignInPage = () => {
+
     const router = useRouter();
 
-    const onSubmit = async (e: React.SubmitEvent<HTMLElement>) => {
+    //* sign-in with email and password
+    const onSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+
         e.preventDefault();
-        const formData = new FormData(e.target);
+        const formData = new FormData(e.currentTarget);
+
         const user = Object.fromEntries(
             formData.entries()) as {
                 email: string
@@ -46,6 +50,7 @@ const SignInPage = () => {
         }
     }
 
+    //* sign-in with google
     const handleGoogleSignIn = async () => {
         const data = await authClient.signIn.social({
             provider: "google",
@@ -68,6 +73,7 @@ const SignInPage = () => {
                         <input
                             type="email"
                             name="email"
+                            required
                             placeholder="you@example.com"
                             className="w-full rounded-lg py-2 border-2 border-[#e1e8e2] bg-transparent px-5 text-xl outline-none focus:border-[#5b8d40]"
                         />
@@ -81,6 +87,7 @@ const SignInPage = () => {
                         <input
                             type="password"
                             name="password"
+                            required
                             placeholder="কমপক্ষে ৮ অক্ষর"
                             className="w-full  rounded-lg py-2 border-2 border-[#e1e8e2] bg-transparent px-5 text-xl outline-none focus:border-[#5b8d40]"
                         />
@@ -89,7 +96,6 @@ const SignInPage = () => {
                     {/* Sign In Button */}
                     <button
                         type="submit"
-                        onClick={handleGoogleSignIn}
                         className="w-full rounded-lg py-2 bg-[#5b8c3e] text-white text-2xl font-bold shadow-md hover:bg-[#4d7935] transition cursor-pointer"
                     >
                         সাইন ইন
@@ -107,6 +113,7 @@ const SignInPage = () => {
 
                         <button
                             type="button"
+                            onClick={handleGoogleSignIn}
                             className="p-1 flex items-center justify-center gap-3 rounded-2xl border-2 border-[#e1e8e2] text-xl font-bold text-[#202b23] hover:bg-gray-50 transition cursor-pointer"
                         >
                             <svg viewBox="0 0 48 48" className="w-7">

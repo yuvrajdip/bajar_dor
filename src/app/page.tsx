@@ -46,8 +46,8 @@ export default async function Home() {
       <div className="w-full min-h-[365px] bg-[#f9fcfa] border-0 rounded-[32px] p-6 md:p-5 flex flex-col md:flex-row items-center justify-between gap-6">
 
         {/* Left Content */}
-        <div className="flex-1">
-          <span className="inline-block bg-[#e8f1e7] text-[#558b43] font-semibold px-4 py-2 rounded-full text-sm mb-4">
+        <div className="flex-1 pl-5 pt-0">
+          <span className="inline-block bg-[#e8f1e7] text-[#558b43] font-semibold px-4 py-1 rounded-full text-sm mb-4">
             {date}
           </span>
 
