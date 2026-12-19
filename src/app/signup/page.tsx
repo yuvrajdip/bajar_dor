@@ -1,6 +1,7 @@
 "use client";
 
 import { authClient } from "@/lib/auth-client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 
@@ -157,12 +158,12 @@ const SignUpCard = () => {
                     {/* Sign In Link */}
                     <p className="text-center text-xl text-[#202b23]">
                         অ্যাকাউন্ট আছে?{" "}
-                        <a
+                        <Link
                             href="/signin"
                             className="font-semibold text-[#5b8c3e] hover:underline"
                         >
                             সাইন ইন করুন
-                        </a>
+                        </Link>
                     </p>
 
                 </form>

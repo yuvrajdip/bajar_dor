@@ -40,10 +40,10 @@ export default async function Home() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto">
+    <div className="max-w-7xl mx-auto pt-15">
       {/* Hero Section / Banner */}
 
-      <div className="w-full min-h-[365px] bg-[#f9fcfa] border-1  rounded-[32px] p-6 md:p-5 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="w-full min-h-[365px] bg-[#f9fcfa] border-0 rounded-[32px] p-6 md:p-5 flex flex-col md:flex-row items-center justify-between gap-6">
 
         {/* Left Content */}
         <div className="flex-1">
@@ -87,9 +87,9 @@ export default async function Home() {
 
 
       {/* Increased Price section */}
-      <div className="flex items-center gap-4">
-        <GoTriangleUp className="text-red-600 text-2xl" />
-        <p className="font-bold text-5xl my-7">আজ দাম বেড়েছে</p>
+      <div className="flex items-center gap-4 mb-5 mt-14">
+        <GoTriangleUp className="text-red-600 text-5xl" />
+        <p className="font-bold text-4xl">আজ দাম বেড়েছে</p>
       </div>
 
       <div className="grid grid-cols-3 gap-5">
@@ -99,9 +99,9 @@ export default async function Home() {
       </div>
 
       {/* Decreased Price section */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 mb-5 mt-14">
         <GoTriangleDown className="text-green-600 text-5xl" />
-        <p className="font-bold text-5xl my-7">আজ দাম কমেছে</p>
+        <p className="font-bold text-4xl">আজ দাম কমেছে</p>
       </div>
 
       <div className="grid grid-cols-3 gap-5 rounded-xl">

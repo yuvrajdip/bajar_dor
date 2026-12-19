@@ -35,10 +35,12 @@ const UserInfo = () => {
                         <div>
                             <p>
                                 <Link href="/profile">
-                                    {userInfo.data.user.name}
+                                    <p className='border-2 rounded-full p-2 border-green-700'>
+                                        {userInfo.data.user.name}
+                                    </p>
                                 </Link>
                             </p>
-                            <button onClick={handleSignOut} className='p-2 bg-green-600 text-white rounded-lg font-bold'>সাইন আউট</button>
+                            <button onClick={handleSignOut} className='bg-green-700 text-white cursor-pointer p-2 rounded-lg hover:bg-white hover:text-green-700 hover:border-green-700 hover:border-2 mt-3'>সাইন আউট</button>
                         </div>
 
                     </>
@@ -48,7 +50,7 @@ const UserInfo = () => {
                         </Link>
                         <p>|</p>
                         <Link href="/signin">
-                            <button className='bg-green-700 text-white cursor-pointer p-2 rounded-lg hover:bg-white hover:text-green-700 hover:border-green-700 hover:border-2'>সাইন-ইন</button>
+                            <button className='bg-green-700 text-white p-2 rounded-lg hover:bg-white hover:text-green-700 hover:border-green-700 hover:border-2 cursor-pointer'>সাইন-ইন</button>
                         </Link>
                     </div>
             }

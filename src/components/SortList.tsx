@@ -30,15 +30,15 @@ export default function SortList({ items }: { items: IProduct[] }) {
     });
 
     return (
-        <div>
+        <div className='mt-14'>
 
             <div className="text-right">
                 <select
                     value={sortOrder}
                     onChange={(e) => setSortOrder(e.target.value)}
-                    className="border p-2 rounded mb-4"
+                    className=" p-2 rounded-2xl mb-4 bg-white "
                 >
-                    <option value="default">Default Order</option>
+                    <option value="default">ডিফল্ট</option>
                     <option value="asc">ছোট থেকে বড়</option>
                     <option value="desc">বড় থেকে ছোট</option>
                 </select>

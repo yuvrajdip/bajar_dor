@@ -31,32 +31,34 @@ const CategoryDetailsPage = async ({
     const items: IProduct[] = Array.isArray(data) ? data : [];
 
     return (
-        <div className="max-w-7xl mx-auto p-4 min-h-screen">
-            {items.length > 0 && (
-                <div className="text-left">
-                    <div className="flex items-center gap-4">
-                        <div className="bg-gray-100 w-13 h-13 rounded flex justify-center items-center">
-                            {items[0]?.categoryIcon}
-                        </div>
-                        <div>
-                            <h1 className="text-2xl font-bold mb-4">
-                                {items[0]?.categoryNameBn}
-                            </h1>
-                            <p>
-                                {Number(items.length).toLocaleString('bn-BD')} টি পণ্যের আজকের দাম ও পরিবর্তন
-                            </p>
+        <div className='pt-10'>
+            <div className="max-w-7xl mx-auto min-h-screen">
+                {items.length > 0 && (
+                    <div className="text-left">
+                        <div className="flex items-center gap-4">
+                            <div className="bg-gray-100 w-13 h-13 rounded-2xl flex justify-center items-center">
+                                {items[0]?.categoryIcon}
+                            </div>
+                            <div>
+                                <h1 className="text-2xl font-bold mb-4">
+                                    {items[0]?.categoryNameBn}
+                                </h1>
+                                <p>
+                                    {Number(items.length).toLocaleString('bn-BD')} টি পণ্যের আজকের দাম ও পরিবর্তন
+                                </p>
+                            </div>
                         </div>
                     </div>
-                </div>
-            )}
+                )}
 
-            {items.length === 0 ? (
-                <pre className="bg-gray-100 p-4 rounded text-sm">
-                    কোনো আইটেম পাওয়া যায়নি। API রেসপন্স: {JSON.stringify(data, null, 2)}
-                </pre>
-            ) : (
-                <SortList items={items} />
-            )}
+                {items.length === 0 ? (
+                    <pre className="bg-gray-100 p-4 rounded text-sm">
+                        কোনো আইটেম পাওয়া যায়নি। API রেসপন্স: {JSON.stringify(data, null, 2)}
+                    </pre>
+                ) : (
+                    <SortList items={items} />
+                )}
+            </div>
         </div>
     );
 };

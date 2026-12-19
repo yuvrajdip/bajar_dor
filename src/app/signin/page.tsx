@@ -1,6 +1,7 @@
 "use client"
 
 import { authClient } from "@/lib/auth-client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 
@@ -45,6 +46,14 @@ const SignInPage = () => {
         }
     }
 
+    const handleGoogleSignIn = async () => {
+        const data = await authClient.signIn.social({
+            provider: "google",
+        });
+
+        console.log(data)
+    };
+
     return (
         <div className="py-10">
             <div className="w-full max-w-xl mx-auto rounded-[10px] border border-[#dce5dd] bg-[#fbfdfb] p-8 md:p-11">
@@ -80,6 +89,7 @@ const SignInPage = () => {
                     {/* Sign In Button */}
                     <button
                         type="submit"
+                        onClick={handleGoogleSignIn}
                         className="w-full rounded-lg py-2 bg-[#5b8c3e] text-white text-2xl font-bold shadow-md hover:bg-[#4d7935] transition cursor-pointer"
                     >
                         সাইন ইন
@@ -123,12 +133,12 @@ const SignInPage = () => {
                     {/* Signup Link */}
                     <p className="text-center text-xl text-[#202b23]">
                         অ্যাকাউন্ট নেই?{" "}
-                        <a
+                        <Link
                             href="/signup"
                             className="font-semibold text-[#5b8c3e] hover:underline"
                         >
                             সাইন আপ করুন
-                        </a>
+                        </Link>
                     </p>
 
                 </form>
